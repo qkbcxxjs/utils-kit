@@ -1,0 +1,96 @@
+/* ============================================
+   Responsive CSS — 视口宽度自适应
+   所有尺寸随浏览器视口宽度等比缩放
+   基准视口: 1920px
+   ============================================ */
+
+/* 页面容器最大宽度 + 居中 */
+.container {
+  width: 100%;
+  max-width: clamp(1200px, calc(1400 / 1920 * 100vw), 1920px);
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg);
+}
+
+/* 弹性网格 */
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 网格布局 */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(260px, calc(300 / 1920 * 100vw), 400px), 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* 区间距工具 */
+.gap-xs  { gap: var(--spacing-xs); }
+.gap-sm  { gap: var(--spacing-sm); }
+.gap-md  { gap: var(--spacing-md); }
+.gap-lg  { gap: var(--spacing-lg); }
+.gap-xl  { gap: var(--spacing-xl); }
+
+/* 内边距工具 */
+.pad-xs  { padding: var(--spacing-xs); }
+.pad-sm  { padding: var(--spacing-sm); }
+.pad-md  { padding: var(--spacing-md); }
+.pad-lg  { padding: var(--spacing-lg); }
+.pad-xl  { padding: var(--spacing-xl); }
+
+/* 文本对齐 */
+.text-left    { text-align: left; }
+.text-center  { text-align: center; }
+.text-right   { text-align: right; }
+
+/* 文本截断 */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 宽高占满 */
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+/* 页面主体区域 */
+.page-main {
+  flex: 1;
+  padding: var(--spacing-xl) 0;
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}

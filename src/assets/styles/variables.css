@@ -1,0 +1,78 @@
+/* ============================================
+   CSS Variables — 设计令牌
+   所有尺寸均以 1920px 视口宽度为基准，随视口等比缩放
+   ============================================ */
+
+:root {
+  /* === 基准计算 ===
+     1vw @1920px = 19.2px
+     公式: targetPx / 1920 * 100vw
+     用 clamp() 限制最小/最大边界
+  */
+
+  /* ---- 字体大小 ---- */
+  --font-size-xs:   clamp(10px, calc(12 / 1920 * 100vw), 14px);
+  --font-size-sm:   clamp(12px, calc(14 / 1920 * 100vw), 16px);
+  --font-size-base: clamp(14px, calc(16 / 1920 * 100vw), 18px);
+  --font-size-md:   clamp(16px, calc(18 / 1920 * 100vw), 21px);
+  --font-size-lg:   clamp(18px, calc(22 / 1920 * 100vw), 26px);
+  --font-size-xl:   clamp(22px, calc(28 / 1920 * 100vw), 34px);
+  --font-size-2xl:  clamp(28px, calc(36 / 1920 * 100vw), 44px);
+  --font-size-3xl:  clamp(36px, calc(48 / 1920 * 100vw), 58px);
+
+  /* ---- 字重 ---- */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---- 行高 ---- */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.75;
+
+  /* ---- 间距 ---- */
+  --spacing-2xs: clamp(2px,  calc(4  / 1920 * 100vw), 6px);
+  --spacing-xs:  clamp(4px,  calc(8  / 1920 * 100vw), 12px);
+  --spacing-sm:  clamp(8px,  calc(12 / 1920 * 100vw), 18px);
+  --spacing-md:  clamp(12px, calc(16 / 1920 * 100vw), 24px);
+  --spacing-lg:  clamp(16px, calc(24 / 1920 * 100vw), 36px);
+  --spacing-xl:  clamp(24px, calc(32 / 1920 * 100vw), 48px);
+  --spacing-2xl: clamp(32px, calc(48 / 1920 * 100vw), 72px);
+  --spacing-3xl: clamp(48px, calc(64 / 1920 * 100vw), 96px);
+
+  /* ---- 圆角 ---- */
+  --radius-sm: clamp(3px,  calc(4  / 1920 * 100vw), 6px);
+  --radius-md: clamp(5px,  calc(8  / 1920 * 100vw), 12px);
+  --radius-lg: clamp(8px,  calc(12 / 1920 * 100vw), 18px);
+  --radius-xl: clamp(12px, calc(16 / 1920 * 100vw), 24px);
+  --radius-full: 9999px;
+
+  /* ---- 线宽 ---- */
+  --border-width-thin:  clamp(1px, calc(1  / 1920 * 100vw), 2px);
+  --border-width-base: clamp(1px, calc(2  / 1920 * 100vw), 3px);
+  --border-width-thick: clamp(2px, calc(3  / 1920 * 100vw), 4px);
+
+  /* ---- 阴影 ---- */
+  --shadow-sm:  0 clamp(1px, calc(1  / 1920 * 100vw), 2px)
+                  clamp(2px, calc(3  / 1920 * 100vw), 5px)
+                  rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 clamp(2px, calc(4  / 1920 * 100vw), 8px)
+                  clamp(6px, calc(12 / 1920 * 100vw), 20px)
+                  rgba(0, 0, 0, 0.10);
+  --shadow-lg:  0 clamp(4px, calc(8  / 1920 * 100vw), 16px)
+                  clamp(12px, calc(24 / 1920 * 100vw), 40px)
+                  rgba(0, 0, 0, 0.12);
+
+  /* ---- 过渡 ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ---- z-index ---- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
